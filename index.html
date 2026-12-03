@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAMIL — Sistema ABAS | Análise de Correções</title>
+  <style>
+    :root {
+      --bg: #f1f4f8;
+      --surface: #ffffff;
+      --border: #d8dee6;
+      --border-strong: #1b5299;
+      --text: #374151;
+      --text-dark: #1f2937;
+      --text-muted: #6b7280;
+      --gamil-blue: #1b5299;
+      --gamil-blue-hover: #143e75;
+      --gamil-blue-soft: #eef4fc;
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 16px 60px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Cabeçalho */
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gamil-blue);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .logo-slot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 170px;
+      height: 58px;
+      padding: 4px 8px;
+      background: #ffffff;
+      border-radius: 6px;
+    }
+
+    .logo-slot img {
+      max-height: 52px;
+      max-width: 210px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .header-divider {
+      width: 1px;
+      height: 40px;
+      background-color: var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .header-divider { display: none; }
+    }
+
+    .title-area h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gamil-blue);
+      letter-spacing: -0.01em;
+    }
+
+    .title-area span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .lang-btn.active {
+      background: var(--gamil-blue);
+      color: #ffffff;
+    }
+
+    .status-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gamil-blue);
+      background: var(--gamil-blue-soft);
+      border: 1px solid #c7daf5;
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+
+    /* KPIs Topo */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 680px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+
+    .kpi-card:hover {
+      border-color: var(--gamil-blue);
+      transform: translateY(-1px);
+    }
+
+    .kpi-card.active {
+      border: 2px solid var(--gamil-blue);
+      background: var(--gamil-blue-soft);
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-pendente { background: var(--gamil-blue); }
+    .dot-andamento { background: #64748b; }
+    .dot-resolvido { background: #cbd5e1; border: 1px solid #64748b; }
+    .dot-nao-resolvido { background: #ffffff; border: 2px solid var(--gamil-blue); }
+
+    .kpi-value {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--text-dark);
+    }
+
+    .kpi-card.active .kpi-value {
+      color: var(--gamil-blue);
+    }
+
+    /* Formulário */
+    .form-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .form-box h2 {
+      font-size: 1rem;
+      margin-bottom: 14px;
+      font-weight: 700;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-box h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      background: var(--gamil-blue);
+      border-radius: 2px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 160px;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-dark);
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      background: #ffffff;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--gamil-blue);
+      box-shadow: 0 0 0 3px rgba(27, 82, 153, 0.12);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .auto-translate-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    button.btn-primary {
+      background: var(--gamil-blue);
+      color: #ffffff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    button.btn-primary:hover {
+      background: var(--gamil-blue-hover);
+    }
+
+    button.btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Barra de Filtros */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-bar input[type="text"] {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .filter-bar select {
+      width: auto;
+      min-width: 170px;
+    }
+
+    .btn-clear {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-clear:hover {
+      border-color: var(--gamil-blue);
+      color: var(--gamil-blue);
+    }
+
+    /* Lista de Chamados */
+    .tickets-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ticket-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      transition: border-color 0.15s;
+    }
+
+    .ticket-card:hover {
+      border-color: #b6c2d1;
+    }
+
+    .ticket-card.urgente {
+      border-left: 4px solid var(--gamil-blue);
+    }
+
+    .ticket-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ticket-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .ticket-meta strong {
+      color: var(--text-dark);
+    }
+
+    .tag {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .tag-urgente {
+      background: var(--gamil-blue);
+      color: #ffffff;
+      border-color: var(--gamil-blue);
+    }
+
+    .ticket-desc {
+      font-size: 0.96rem;
+      color: var(--text-dark);
+      white-space: pre-wrap;
+      margin-bottom: 8px;
+    }
+
+    .translation-box {
+      background: #f8fafc;
+      border-left: 3px solid #94a3b8;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.88rem;
+      color: #475569;
+    }
+
+    .translation-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--gamil-blue);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .ticket-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .obs-group {
+      display: flex;
+      flex: 1;
+      min-width: 240px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .obs-group input {
+      flex: 1;
+      min-width: 180px;
+      font-size: 0.84rem;
+      padding: 6px 10px;
+      background: #f8fafc;
+    }
+
+    .obs-group input:focus {
+      background: #ffffff;
+    }
+
+    .btn-small {
+      background: var(--gamil-blue-soft);
+      border: 1px solid #c7daf5;
+      color: var(--gamil-blue);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .btn-small:hover {
+      background: var(--gamil-blue);
+      color: #ffffff;
+      border-color: var(--gamil-blue);
+    }
+
+    .btn-translate {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+    }
+
+    .btn-translate:hover {
+      background: #475569;
+      color: #ffffff;
+      border-color: #475569;
+    }
+
+    .btn-delete {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+      padding: 6px 8px;
+    }
+
+    .btn-delete:hover {
+      color: var(--gamil-blue);
+      text-decoration: underline;
+    }
+
+    .status-select {
+      width: auto;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
+    .status-Pendente {
+      background-color: var(--gamil-blue-soft);
+      border-color: var(--gamil-blue);
+      color: var(--gamil-blue);
+    }
+
+    .status-Em\ Andamento {
+      background-color: #f1f5f9;
+      border-color: #94a3b8;
+      color: #334155;
+    }
+
+    .status-Resolvido {
+      background-color: #e2e8f0;
+      border-color: #cbd5e1;
+      color: #475569;
+    }
+
+    .status-Não\ Resolvido {
+      background-color: var(--gamil-blue);
+      border-color: var(--gamil-blue);
+      color: #ffffff;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-area">
+        <div class="logo-slot" title="GAMIL — Galvanização do Minho, Lda.">
+          <img
+            src="logo-gamil.png"
+            alt="GAMIL — Galvanização do Minho, Lda."
+            onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';"
+          />
+          <svg id="logoFallback" style="display:none;" width="195" height="52" viewBox="0 0 260 70" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="44" cy="20" rx="17" ry="12" fill="#1b5299"/>
+            <path d="M12 31 Q44 37 76 31 L76 35 Q44 41 12 35 Z" fill="#b8bcc2"/>
+            <path d="M12 38 Q44 42 76 38 L76 42 Q44 46 12 42 Z" fill="#b8bcc2"/>
+            <rect x="12" y="45" width="64" height="4" fill="#b8bcc2"/>
+            <text x="92" y="43" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="33" letter-spacing="2" fill="#7c8087">GAMIL</text>
+            <text x="14" y="62" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="10.2" letter-spacing="1.4" fill="#6b7280">GALVANIZAÇÃO DO MINHO, LDA</text>
+          </svg>
+        </div>
+
+        <div class="header-divider"></div>
+
+        <div class="title-area">
+          <h1 data-i18n="headerTitle">Sistema ABAS — Análise de Correções</h1>
+          <span data-i18n="headerSub">Registo e acompanhamento de ajustes técnicos em tempo real</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="lang-switch" title="Idioma / Idioma">
+          <button type="button" class="lang-btn active" id="btnLangPt" onclick="setLanguage('pt')">PT</button>
+          <button type="button" class="lang-btn" id="btnLangEs" onclick="setLanguage('es')">ES</button>
+        </div>
+        <span class="status-badge" id="connectionStatus">● Online</span>
+      </div>
+    </header>
+
+    <!-- 4 Boxes de Resumo -->
+    <section class="kpi-grid">
+      <div class="kpi-card" data-status="Pendente" onclick="toggleStatusFilter('Pendente')">
+        <div class="kpi-label"><span class="dot dot-pendente"></span> <span data-i18n="kpiPendente">Pendentes</span></div>
+        <div class="kpi-value" id="countPendente">0</div>
+      </div>
+      <div class="kpi-card" data-status="Em Andamento" onclick="toggleStatusFilter('Em Andamento')">
+        <div class="kpi-label"><span class="dot dot-andamento"></span> <span data-i18n="kpiAndamento">Em Andamento</span></div>
+        <div class="kpi-value" id="countAndamento">0</div>
+      </div>
+      <div class="kpi-card" data-status="Resolvido" onclick="toggleStatusFilter('Resolvido')">
+        <div class="kpi-label"><span class="dot dot-resolvido"></span> <span data-i18n="kpiResolvido">Resolvidos</span></div>
+        <div class="kpi-value" id="countResolvido">0</div>
+      </div>
+      <div class="kpi-card" data-status="Não Resolvido" onclick="toggleStatusFilter('Não Resolvido')">
+        <div class="kpi-label"><span class="dot dot-nao-resolvido"></span> <span data-i18n="kpiNaoResolvido">Não Resolvidos</span></div>
+        <div class="kpi-value" id="countNaoResolvido">0</div>
+      </div>
+    </section>
+
+    <!-- Formulário -->
+    <section class="form-box">
+      <h2 data-i18n="formTitle">Registar Novo Problema / Ajuste</h2>
+      <form id="ticketForm">
+        <div class="form-row">
+          <div>
+            <label for="solicitante" data-i18n="lblSolicitante">Quem pediu *</label>
+            <input type="text" id="solicitante" placeholder="Ex: Hamilton, Eduardo, Zé Pedro..." required />
+          </div>
+          <div>
+            <label for="tema" data-i18n="lblTema">Área / Tema</label>
+            <select id="tema">
+              <option value="Geral / Sistema">Geral / Sistema</option>
+              <option value="Receção / Bultos">Receção / Bultos</option>
+              <option value="Produção / Centrífuga">Produção / Centrífuga</option>
+              <option value="Etiquetas / Impressão">Etiquetas / Impressão</option>
+              <option value="Expedição / Stock">Expedição / Stock</option>
+              <option value="Relatórios / Telas">Relatórios / Telas</option>
+            </select>
+          </div>
+          <div>
+            <label for="prioridade" data-i18n="lblPrioridade">Prioridade</label>
+            <select id="prioridade">
+              <option value="Normal" data-i18n="optNormal">Normal</option>
+              <option value="Urgente" data-i18n="optUrgente">Urgente</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="descricao" data-i18n="lblDescricao">O que está a acontecer? *</label>
+          <textarea id="descricao" placeholder="Descreva o erro, ecrã, número de lote ou ajuste necessário no ABAS..." required></textarea>
+        </div>
+        <div class="form-actions">
+          <span class="auto-translate-note" data-i18n="autoTranslateHint">Tradução automática PT ↔ ES ativada ao guardar</span>
+          <button type="submit" class="btn-primary" id="submitBtn" data-i18n="btnSubmit">Registar Pendência</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filtros -->
+    <section class="filter-bar">
+      <input type="text" id="searchInput" placeholder="Buscar por nome, descrição ou nota..." oninput="renderTickets()" />
+      <select id="statusFilter" onchange="syncKpiHighlight(); renderTickets();">
+        <option value="TODOS" data-i18n="optAllStatus">Todos os Status</option>
+        <option value="Pendente" data-i18n="stPendente">Pendente</option>
+        <option value="Em Andamento" data-i18n="stAndamento">Em Andamento</option>
+        <option value="Resolvido" data-i18n="stResolvido">Resolvido</option>
+        <option value="Não Resolvido" data-i18n="stNaoResolvido">Não Resolvido</option>
+      </select>
+      <select id="temaFilter" onchange="renderTickets()">
+        <option value="TODOS" data-i18n="optAllTemas">Todos os Temas</option>
+        <option value="Geral / Sistema">Geral / Sistema</option>
+        <option value="Receção / Bultos">Receção / Bultos</option>
+        <option value="Produção / Centrífuga">Produção / Centrífuga</option>
+        <option value="Etiquetas / Impressão">Etiquetas / Impressão</option>
+        <option value="Expedição / Stock">Expedição / Stock</option>
+        <option value="Relatórios / Telas">Relatórios / Telas</option>
+      </select>
+      <button type="button" class="btn-clear" onclick="resetFilters()" data-i18n="btnClear">Limpar Filtros</button>
+    </section>
+
+    <!-- Lista de Registros -->
+    <section id="ticketsList" class="tickets-list">
+      <div class="empty-state">A carregar registos...</div>
+    </section>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCcYRmXvAjcb7IiBbk2Jfyt4301nobPhAM",
+      authDomain: "reporterror-a9720.firebaseapp.com",
+      projectId: "reporterror-a9720",
+      storageBucket: "reporterror-a9720.firebasestorage.app",
+      messagingSenderId: "733715269770",
+      appId: "1:733715269770:web:549659229be651a86dc573",
+      measurementId: "G-S6Z71B1XLY"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const chamadosRef = collection(db, "chamados_abas");
+
+    let allTickets = [];
+    let currentLang = "pt";
+
+    // Dicionário de interface PT / ES
+    const i18n = {
+      pt: {
+        headerTitle: "Sistema ABAS — Análise de Correções",
+        headerSub: "Registo e acompanhamento de ajustes técnicos em tempo real",
+        kpiPendente: "Pendentes",
+        kpiAndamento: "Em Andamento",
+        kpiResolvido: "Resolvidos",
+        kpiNaoResolvido: "Não Resolvidos",
+        formTitle: "Registar Novo Problema / Ajuste",
+        lblSolicitante: "Quem pediu *",
+        phSolicitante: "Ex: Hamilton, Eduardo, Zé Pedro...",
+        lblTema: "Área / Tema",
+        lblPrioridade: "Prioridade",
+        optNormal: "Normal",
+        optUrgente: "Urgente",
+        lblDescricao: "O que está a acontecer? *",
+        phDescricao: "Descreva o erro, ecrã, número de lote ou ajuste necessário no ABAS...",
+        autoTranslateHint: "Tradução automática PT ↔ ES ativada ao guardar",
+        btnSubmit: "Registar Pendência",
+        btnSaving: "A traduzir e guardar...",
+        phSearch: "Buscar por nome, descrição ou nota...",
+        optAllStatus: "Todos os Status",
+        stPendente: "Pendente",
+        stAndamento: "Em Andamento",
+        stResolvido: "Resolvido",
+        stNaoResolvido: "Não Resolvido",
+        optAllTemas: "Todos os Temas",
+        btnClear: "Limpar Filtros",
+        phObs: "Nota técnica / motivo da resolução...",
+        btnSaveObs: "Guardar Nota",
+        btnTranslateItem: "Traduzir",
+        btnDelete: "Excluir",
+        emptyList: "Nenhum registo encontrado com os filtros atuais.",
+        transLabel: "Tradução (ES):",
+        obsTransLabel: "Nota traduzida:",
+        confirmDelete: "Tem certeza que deseja excluir este registo?"
+      },
+      es: {
+        headerTitle: "Sistema ABAS — Análisis de Correcciones",
+        headerSub: "Registro y seguimiento de ajustes técnicos en tiempo real",
+        kpiPendente: "Pendientes",
+        kpiAndamento: "En Curso",
+        kpiResolvido: "Resueltos",
+        kpiNaoResolvido: "No Resueltos",
+        formTitle: "Registrar Nuevo Problema / Ajuste",
+        lblSolicitante: "Solicitante *",
+        phSolicitante: "Ej: Hamilton, Eduardo, Zé Pedro...",
+        lblTema: "Área / Tema",
+        lblPrioridade: "Prioridad",
+        optNormal: "Normal",
+        optUrgente: "Urgente",
+        lblDescricao: "¿Qué está ocurriendo? *",
+        phDescricao: "Describa el error, pantalla, número de lote o ajuste necesario en ABAS...",
+        autoTranslateHint: "Traducción automática PT ↔ ES activada al guardar",
+        btnSubmit: "Registrar Incidencia",
+        btnSaving: "Traduciendo y guardando...",
+        phSearch: "Buscar por nombre, descripción o nota...",
+        optAllStatus: "Todos los Estados",
+        stPendente: "Pendiente",
+        stAndamento: "En Curso",
+        stResolvido: "Resuelto",
+        stNaoResolvido: "No Resuelto",
+        optAllTemas: "Todos los Temas",
+        btnClear: "Limpiar Filtros",
+        phObs: "Nota técnica / motivo de la resolución...",
+        btnSaveObs: "Guardar Nota",
+        btnTranslateItem: "Traducir",
+        btnDelete: "Eliminar",
+        emptyList: "No se encontraron registros con los filtros actuales.",
+        transLabel: "Traducción (ES):",
+        obsTransLabel: "Nota traducida:",
+        confirmDelete: "¿Está seguro de que desea eliminar este registro?"
+      }
+    };
+
+    // Função gratuita de tradução (MyMemory API)
+    async function translateText(text, sourceLang, targetLang) {
+      if (!text || !text.trim()) return "";
+      try {
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${sourceLang}|${targetLang}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data && data.responseData && data.responseData.translatedText) {
+          return data.responseData.translatedText;
+        }
+      } catch (e) {
+        console.warn("Falha na tradução automática:", e);
+      }
+      return "";
+    }
+
+    // Troca idioma da interface
+    window.setLanguage = function (lang) {
+      currentLang = lang;
+      document.getElementById("btnLangPt").classList.toggle("active", lang === "pt");
+      document.getElementById("btnLangEs").classList.toggle("active", lang === "es");
+
+      const dict = i18n[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.getElementById("solicitante").placeholder = dict.phSolicitante;
+      document.getElementById("descricao").placeholder = dict.phDescricao;
+      document.getElementById("searchInput").placeholder = dict.phSearch;
+
+      renderTickets();
+    };
+
+    // Escuta em tempo real
+    const q = query(chamadosRef, orderBy("criadoEm", "desc"));
+    onSnapshot(q, (snapshot) => {
+      document.getElementById("connectionStatus").textContent = "● Online";
+      allTickets = snapshot.docs.map((d) => ({
+        id: d.id,
+        ...d.data()
+      }));
+      updateKpis();
+      renderTickets();
+    }, (error) => {
+      console.error("Erro Firestore:", error);
+      document.getElementById("connectionStatus").textContent = "Erro de ligação";
+    });
+
+    // Criar novo chamado com tradução automática
+    document.getElementById("ticketForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const dict = i18n[currentLang];
+      const solicitante = document.getElementById("solicitante").value.trim();
+      const tema = document.getElementById("tema").value;
+      const prioridade = document.getElementById("prioridade").value;
+      const descricao = document.getElementById("descricao").value.trim();
+
+      if (!solicitante || !descricao) return;
+
+      btn.disabled = true;
+      btn.textContent = dict.btnSaving;
+
+      try {
+        // Traduz automaticamente para o outro idioma
+        const targetLang = currentLang === "pt" ? "es" : "pt";
+        const traduzido = await translateText(descricao, currentLang, targetLang);
+
+        const descricaoPt = currentLang === "pt" ? descricao : (traduzido || descricao);
+        const descricaoEs = currentLang === "es" ? descricao : (traduzido || "");
+
+        await addDoc(chamadosRef, {
+          solicitante,
+          tema,
+          prioridade,
+          descricao: descricaoPt,
+          descricaoEs: descricaoEs,
+          idiomaOriginal: currentLang,
+          status: "Pendente",
+          observacao: "",
+          observacaoTraduzida: "",
+          criadoEm: serverTimestamp(),
+          dataTexto: new Date().toLocaleString("pt-PT", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+          })
+        });
+
+        document.getElementById("descricao").value = "";
+        document.getElementById("prioridade").value = "Normal";
+      } catch (err) {
+        alert("Erro ao guardar: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = dict.btnSubmit;
+      }
+    });
+
+    // Atualiza contadores
+    function updateKpis() {
+      const counts = {
+        "Pendente": 0,
+        "Em Andamento": 0,
+        "Resolvido": 0,
+        "Não Resolvido": 0
+      };
+
+      allTickets.forEach((t) => {
+        if (counts.hasOwnProperty(t.status)) {
+          counts[t.status]++;
+        }
+      });
+
+      document.getElementById("countPendente").textContent = counts["Pendente"];
+      document.getElementById("countAndamento").textContent = counts["Em Andamento"];
+      document.getElementById("countResolvido").textContent = counts["Resolvido"];
+      document.getElementById("countNaoResolvido").textContent = counts["Não Resolvido"];
+    }
+
+    // Renderiza lista
+    window.renderTickets = function () {
+      const container = document.getElementById("ticketsList");
+      const dict = i18n[currentLang];
+      const search = document.getElementById("searchInput").value.toLowerCase().trim();
+      const statusFilter = document.getElementById("statusFilter").value;
+      const temaFilter = document.getElementById("temaFilter").value;
+
+      const filtered = allTickets.filter((t) => {
+        const matchStatus = statusFilter === "TODOS" || t.status === statusFilter;
+        const matchTema = temaFilter === "TODOS" || t.tema === temaFilter;
+        const matchSearch =
+          !search ||
+          (t.solicitante && t.solicitante.toLowerCase().includes(search)) ||
+          (t.descricao && t.descricao.toLowerCase().includes(search)) ||
+          (t.descricaoEs && t.descricaoEs.toLowerCase().includes(search)) ||
+          (t.observacao && t.observacao.toLowerCase().includes(search));
+        return matchStatus && matchTema && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">${dict.emptyList}</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((t) => {
+          const isUrgente = t.prioridade === "Urgente";
+          const safeStatusClass = "status-" + t.status.replace(/\s+/g, "\\ ");
+
+          // Se estiver em ES e existir tradução em espanhol, mostra ES como principal e PT abaixo (e vice-versa)
+          const mainText = currentLang === "es" && t.descricaoEs ? t.descricaoEs : t.descricao;
+          const secondaryText = currentLang === "es" && t.descricaoEs ? t.descricao : t.descricaoEs;
+          const secondaryTag = currentLang === "es" ? "Original (PT):" : "Español (ES):";
+
+          return `
+            <article class="ticket-card ${isUrgente ? "urgente" : ""}">
+              <div class="ticket-header">
+                <div class="ticket-meta">
+                  <strong>${escapeHtml(t.solicitante)}</strong>
+                  <span>•</span>
+                  <span>${escapeHtml(t.dataTexto || "")}</span>
+                  <span class="tag">${escapeHtml(t.tema || "Geral")}</span>
+                  ${isUrgente ? `<span class="tag tag-urgente">${dict.optUrgente.toUpperCase()}</span>` : ""}
+                </div>
+                <select class="status-select ${safeStatusClass}" onchange="updateTicketStatus('${t.id}', this.value)">
+                  <option value="Pendente" ${t.status === "Pendente" ? "selected" : ""}>${dict.stPendente}</option>
+                  <option value="Em Andamento" ${t.status === "Em Andamento" ? "selected" : ""}>${dict.stAndamento}</option>
+                  <option value="Resolvido" ${t.status === "Resolvido" ? "selected" : ""}>${dict.stResolvido}</option>
+                  <option value="Não Resolvido" ${t.status === "Não Resolvido" ? "selected" : ""}>${dict.stNaoResolvido}</option>
+                </select>
+              </div>
+
+              <div class="ticket-desc">${escapeHtml(mainText)}</div>
+
+              ${
+                secondaryText && secondaryText !== mainText
+                  ? `<div class="translation-box">
+                      <span class="translation-label">${secondaryTag}</span>
+                      ${escapeHtml(secondaryText)}
+                    </div>`
+                  : `<div style="margin-bottom: 12px;">
+                      <button type="button" class="btn-small btn-translate" onclick="translateExisting('${t.id}', '${escapeHtml(t.descricao).replace(/'/g, "\\'")}')">
+                        🌐 ${dict.btnTranslateItem} (${currentLang === "pt" ? "ES" : "PT"})
+                      </button>
+                    </div>`
+              }
+
+              ${
+                t.observacaoTraduzida
+                  ? `<div class="translation-box">
+                      <span class="translation-label">${dict.obsTransLabel}</span>
+                      ${escapeHtml(t.observacaoTraduzida)}
+                    </div>`
+                  : ""
+              }
+
+              <div class="ticket-footer">
+                <div class="obs-group">
+                  <input type="text" id="obs-${t.id}" value="${escapeHtml(t.observacao || "")}" placeholder="${dict.phObs}" />
+                  <button type="button" class="btn-small" onclick="saveObs('${t.id}')">${dict.btnSaveObs}</button>
+                  <button type="button" class="btn-small btn-translate" onclick="translateObs('${t.id}')">🌐 ${dict.btnTranslateItem}</button>
+                </div>
+                <button type="button" class="btn-delete" onclick="deleteTicket('${t.id}')">${dict.btnDelete}</button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    };
+
+    // Traduz chamado antigo sob demanda
+    window.translateExisting = async function (id, originalText) {
+      const target = currentLang === "pt" ? "es" : "pt";
+      const source = currentLang === "pt" ? "pt" : "es";
+      const translated = await translateText(originalText, source, target);
+      if (translated) {
+        await updateDoc(doc(db, "chamados_abas", id), { descricaoEs: translated });
+      }
+    };
+
+    // Traduz a nota técnica (ex: técnico espanhol escreve em ES -> traduz para PT)
+    window.translateObs = async function (id) {
+      const val = document.getElementById(`obs-${id}`).value.trim();
+      if (!val) return;
+      // Se interface estiver em PT, assume que a nota veio em ES e traduz para PT (e vice-versa)
+      const source = currentLang === "pt" ? "es" : "pt";
+      const target = currentLang === "pt" ? "pt" : "es";
+      const translated = await translateText(val, source, target);
+      if (translated) {
+        await updateDoc(doc(db, "chamados_abas", id), {
+          observacao: val,
+          observacaoTraduzida: translated
+        });
+      }
+    };
+
+    // Alterar Status
+    window.updateTicketStatus = async function (id, newStatus) {
+      try {
+        await updateDoc(doc(db, "chamados_abas", id), { status: newStatus });
+      } catch (err) {
+        alert("Erro: " + err.message);
+      }
+    };
+
+    // Guardar Nota Técnica
+    window.saveObs = async function (id) {
+      const val = document.getElementById(`obs-${id}`).value.trim();
+      try {
+        await updateDoc(doc(db, "chamados_abas", id), { observacao: val });
+      } catch (err) {
+        alert("Erro: " + err.message);
+      }
+    };
+
+    // Excluir
+    window.deleteTicket = async function (id) {
+      if (!confirm(i18n[currentLang].confirmDelete)) return;
+      try {
+        await deleteDoc(doc(db, "chamados_abas", id));
+      } catch (err) {
+        alert("Erro: " + err.message);
+      }
+    };
+
+    window.toggleStatusFilter = function (status) {
+      const select = document.getElementById("statusFilter");
+      select.value = select.value === status ? "TODOS" : status;
+      syncKpiHighlight();
+      renderTickets();
+    };
+
+    window.syncKpiHighlight = function () {
+      const current = document.getElementById("statusFilter").value;
+      document.querySelectorAll(".kpi-card").forEach((card) => {
+        card.classList.toggle("active", card.dataset.status === current);
+      });
+    };
+
+    window.resetFilters = function () {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("statusFilter").value = "TODOS";
+      document.getElementById("temaFilter").value = "TODOS";
+      syncKpiHighlight();
+      renderTickets();
+    };
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
