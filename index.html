@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ABAS — Controle de Ajustes e Correções</title>
+  <title>GAMIL — Sistema ABAS | Análise de Correções</title>
   <style>
     :root {
-      --bg: #f4f4f5;
+      --bg: #f1f4f8;
       --surface: #ffffff;
-      --border: #e4e4e7;
-      --border-strong: #18181b;
-      --text: #18181b;
-      --text-muted: #71717a;
-      --accent: #18181b;
-      --accent-hover: #27272a;
+      --border: #d8dee6;
+      --border-strong: #1b5299;
+      --text: #374151;
+      --text-dark: #1f2937;
+      --text-muted: #6b7280;
+      --gamil-blue: #1b5299;
+      --gamil-blue-hover: #143e75;
+      --gamil-blue-soft: #eef4fc;
+      --gamil-gray: #9ca3af;
       --radius: 8px;
     }
 
@@ -32,30 +35,82 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
     }
 
+    /* Cabeçalho com espaço para Logo */
     header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gamil-blue);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 16px;
     }
 
-    header h1 {
-      font-size: 1.35rem;
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .logo-slot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 170px;
+      height: 58px;
+      padding: 4px 8px;
+      background: #ffffff;
+      border-radius: 6px;
+    }
+
+    .logo-slot img {
+      max-height: 52px;
+      max-width: 210px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .header-divider {
+      width: 1px;
+      height: 40px;
+      background-color: var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .header-divider {
+        display: none;
+      }
+    }
+
+    .title-area h1 {
+      font-size: 1.25rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      color: var(--gamil-blue);
+      letter-spacing: -0.01em;
     }
 
-    header span {
-      font-size: 0.85rem;
+    .title-area span {
+      font-size: 0.84rem;
       color: var(--text-muted);
+    }
+
+    .status-badge {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gamil-blue);
+      background: var(--gamil-blue-soft);
+      border: 1px solid #c7daf5;
+      padding: 5px 12px;
+      border-radius: 20px;
     }
 
     /* KPIs Topo */
@@ -63,7 +118,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     @media (max-width: 680px) {
@@ -80,46 +135,50 @@
       cursor: pointer;
       transition: all 0.15s ease;
       text-align: left;
-      position: relative;
     }
 
     .kpi-card:hover {
-      border-color: #a1a1aa;
+      border-color: var(--gamil-blue);
+      transform: translateY(-1px);
     }
 
     .kpi-card.active {
-      border: 2px solid var(--border-strong);
-      background: #fafafa;
+      border: 2px solid var(--gamil-blue);
+      background: var(--gamil-blue-soft);
     }
 
     .kpi-label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
 
     .dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       display: inline-block;
     }
 
-    .dot-pendente { background: #18181b; }
-    .dot-andamento { background: #71717a; }
-    .dot-resolvido { background: #d4d4d8; border: 1px solid #52525b; }
-    .dot-nao-resolvido { background: #ffffff; border: 2px solid #18181b; }
+    .dot-pendente { background: var(--gamil-blue); }
+    .dot-andamento { background: #64748b; }
+    .dot-resolvido { background: #cbd5e1; border: 1px solid #64748b; }
+    .dot-nao-resolvido { background: #ffffff; border: 2px solid var(--gamil-blue); }
 
     .kpi-value {
       font-size: 1.85rem;
       font-weight: 700;
       margin-top: 4px;
-      color: var(--text);
+      color: var(--text-dark);
+    }
+
+    .kpi-card.active .kpi-value {
+      color: var(--gamil-blue);
     }
 
     /* Formulário */
@@ -127,14 +186,27 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 24px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
     }
 
     .form-box h2 {
       font-size: 1rem;
       margin-bottom: 14px;
-      font-weight: 600;
+      font-weight: 700;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-box h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      background: var(--gamil-blue);
+      border-radius: 2px;
     }
 
     .form-row {
@@ -155,7 +227,7 @@
       font-size: 0.8rem;
       font-weight: 600;
       margin-bottom: 4px;
-      color: var(--text);
+      color: var(--text-dark);
     }
 
     input[type="text"],
@@ -167,15 +239,16 @@
       border-radius: 6px;
       font-size: 0.92rem;
       background: #ffffff;
-      color: var(--text);
+      color: var(--text-dark);
       outline: none;
-      transition: border-color 0.15s;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     input[type="text"]:focus,
     select:focus,
     textarea:focus {
-      border-color: var(--border-strong);
+      border-color: var(--gamil-blue);
+      box-shadow: 0 0 0 3px rgba(27, 82, 153, 0.12);
     }
 
     textarea {
@@ -190,10 +263,10 @@
     }
 
     button.btn-primary {
-      background: var(--accent);
+      background: var(--gamil-blue);
       color: #ffffff;
       border: none;
-      padding: 10px 20px;
+      padding: 10px 22px;
       border-radius: 6px;
       font-size: 0.9rem;
       font-weight: 600;
@@ -202,7 +275,7 @@
     }
 
     button.btn-primary:hover {
-      background: var(--accent-hover);
+      background: var(--gamil-blue-hover);
     }
 
     button.btn-primary:disabled {
@@ -232,15 +305,18 @@
     .btn-clear {
       background: #ffffff;
       border: 1px solid var(--border);
-      color: var(--text);
+      color: var(--text-muted);
       padding: 9px 14px;
       border-radius: 6px;
       font-size: 0.85rem;
+      font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s;
     }
 
     .btn-clear:hover {
-      border-color: var(--border-strong);
+      border-color: var(--gamil-blue);
+      color: var(--gamil-blue);
     }
 
     /* Lista de Chamados */
@@ -254,12 +330,16 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 16px 18px;
       transition: border-color 0.15s;
     }
 
+    .ticket-card:hover {
+      border-color: #b6c2d1;
+    }
+
     .ticket-card.urgente {
-      border-left: 4px solid #18181b;
+      border-left: 4px solid var(--gamil-blue);
     }
 
     .ticket-header {
@@ -276,14 +356,18 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
     }
 
+    .ticket-meta strong {
+      color: var(--text-dark);
+    }
+
     .tag {
-      background: #f4f4f5;
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #475569;
       padding: 2px 8px;
       border-radius: 4px;
       font-size: 0.75rem;
@@ -291,14 +375,14 @@
     }
 
     .tag-urgente {
-      background: #18181b;
+      background: var(--gamil-blue);
       color: #ffffff;
-      border-color: #18181b;
+      border-color: var(--gamil-blue);
     }
 
     .ticket-desc {
       font-size: 0.96rem;
-      color: var(--text);
+      color: var(--text-dark);
       white-space: pre-wrap;
       margin-bottom: 14px;
     }
@@ -323,22 +407,30 @@
     .obs-group input {
       font-size: 0.84rem;
       padding: 6px 10px;
+      background: #f8fafc;
+    }
+
+    .obs-group input:focus {
+      background: #ffffff;
     }
 
     .btn-small {
-      background: #f4f4f5;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 10px;
+      background: var(--gamil-blue-soft);
+      border: 1px solid #c7daf5;
+      color: var(--gamil-blue);
+      padding: 6px 12px;
       border-radius: 6px;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      transition: all 0.15s;
     }
 
     .btn-small:hover {
-      border-color: var(--border-strong);
+      background: var(--gamil-blue);
+      color: #ffffff;
+      border-color: var(--gamil-blue);
     }
 
     .btn-delete {
@@ -351,7 +443,7 @@
     }
 
     .btn-delete:hover {
-      color: #18181b;
+      color: var(--gamil-blue);
       text-decoration: underline;
     }
 
@@ -359,13 +451,33 @@
       width: auto;
       font-size: 0.84rem;
       font-weight: 600;
-      padding: 6px 10px;
+      padding: 6px 12px;
+      border-radius: 6px;
     }
 
-    .status-Pendente { background-color: #ffffff; border-color: #18181b; }
-    .status-Em\ Andamento { background-color: #f4f4f5; }
-    .status-Resolvido { background-color: #e4e4e7; color: #3f3f46; }
-    .status-Não\ Resolvido { background-color: #18181b; color: #ffffff; }
+    .status-Pendente {
+      background-color: var(--gamil-blue-soft);
+      border-color: var(--gamil-blue);
+      color: var(--gamil-blue);
+    }
+
+    .status-Em\ Andamento {
+      background-color: #f1f5f9;
+      border-color: #94a3b8;
+      color: #334155;
+    }
+
+    .status-Resolvido {
+      background-color: #e2e8f0;
+      border-color: #cbd5e1;
+      color: #475569;
+    }
+
+    .status-Não\ Resolvido {
+      background-color: var(--gamil-blue);
+      border-color: var(--gamil-blue);
+      color: #ffffff;
+    }
 
     .empty-state {
       text-align: center;
@@ -381,11 +493,37 @@
 <body>
   <div class="container">
     <header>
-      <div>
-        <h1>Sistema ABAS — Análise de Correções</h1>
-        <span>Registo e acompanhamento de ajustes técnicos em tempo real</span>
+      <div class="brand-area">
+        <!-- Espaço para a Logo: coloque o ficheiro 'logo-gamil.png' na mesma pasta ou mantenha o fallback SVG -->
+        <div class="logo-slot" title="GAMIL — Galvanização do Minho, Lda.">
+          <img
+            src="logo-gamil.png"
+            alt="GAMIL — Galvanização do Minho, Lda."
+            onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';"
+          />
+          <svg id="logoFallback" style="display:none;" width="195" height="52" viewBox="0 0 260 70" xmlns="http://www.w3.org/2000/svg">
+            <!-- Esfera Azul Gamil -->
+            <ellipse cx="44" cy="20" rx="17" ry="12" fill="#1b5299"/>
+            <!-- Ondas Cinza Metálico -->
+            <path d="M12 31 Q44 37 76 31 L76 35 Q44 41 12 35 Z" fill="#b8bcc2"/>
+            <path d="M12 38 Q44 42 76 38 L76 42 Q44 46 12 42 Z" fill="#b8bcc2"/>
+            <rect x="12" y="45" width="64" height="4" fill="#b8bcc2"/>
+            <!-- Texto GAMIL -->
+            <text x="92" y="43" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="33" letter-spacing="2" fill="#7c8087">GAMIL</text>
+            <!-- Subtítulo -->
+            <text x="14" y="62" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="10.2" letter-spacing="1.4" fill="#6b7280">GALVANIZAÇÃO DO MINHO, LDA</text>
+          </svg>
+        </div>
+
+        <div class="header-divider"></div>
+
+        <div class="title-area">
+          <h1>Sistema ABAS — Análise de Correções</h1>
+          <span>Registo e acompanhamento de ajustes técnicos em tempo real</span>
+        </div>
       </div>
-      <span id="connectionStatus">Conectando ao banco...</span>
+
+      <span class="status-badge" id="connectionStatus">A ligar...</span>
     </header>
 
     <!-- 4 Boxes de Resumo (Clicáveis para filtrar) -->
@@ -518,7 +656,7 @@
       renderTickets();
     }, (error) => {
       console.error("Erro Firestore:", error);
-      document.getElementById("connectionStatus").textContent = "Erro de ligação ao banco";
+      document.getElementById("connectionStatus").textContent = "Erro de ligação";
       document.getElementById("ticketsList").innerHTML = `
         <div class="empty-state">
           Não foi possível ler os dados. Verifique se o Firestore Database está ativado e com as regras de leitura/escrita liberadas no Firebase Console.
