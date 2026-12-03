@@ -165,7 +165,7 @@
       border-radius: 20px;
     }
 
-    /* KPIs Topo com Cores Semânticas */
+    /* KPIs Topo */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -397,7 +397,6 @@
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
     }
 
-    /* Borda lateral da Prioridade */
     .ticket-card.prio-Urgente { border-left-color: var(--prio-urgente); }
     .ticket-card.prio-Meio\ Urgente { border-left-color: var(--prio-meio); }
     .ticket-card.prio-Normal { border-left-color: var(--prio-normal); }
@@ -434,7 +433,12 @@
       font-weight: 600;
     }
 
-    /* Tags Coloridas de Prioridade */
+    .tag-owner {
+      background: var(--gamil-blue-soft);
+      border-color: #bfdbfe;
+      color: var(--gamil-blue);
+    }
+
     .tag-prio-Urgente {
       background: var(--prio-urgente-bg);
       color: var(--prio-urgente);
@@ -457,14 +461,14 @@
       font-size: 0.96rem;
       color: var(--text-dark);
       white-space: pre-wrap;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .translation-box {
       background: #f8fafc;
       border-left: 3px solid #94a3b8;
       padding: 8px 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       border-radius: 0 6px 6px 0;
       font-size: 0.88rem;
       color: #475569;
@@ -477,6 +481,59 @@
       color: var(--gamil-blue);
       display: block;
       margin-bottom: 2px;
+    }
+
+    /* Histórico de Responsáveis / Timeline */
+    .history-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+    }
+
+    .history-title {
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .history-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      color: var(--text);
+      padding-left: 8px;
+      border-left: 2px solid var(--gamil-blue);
+    }
+
+    .history-time {
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      white-space: nowrap;
+    }
+
+    .history-person {
+      font-weight: 700;
+      color: var(--gamil-blue);
+    }
+
+    .history-note {
+      color: var(--text-muted);
+      font-style: italic;
     }
 
     .ticket-footer {
@@ -540,6 +597,12 @@
       border-color: #475569;
     }
 
+    .btn-handoff {
+      background: #eef4fc;
+      border: 1px solid #93c5fd;
+      color: var(--gamil-blue);
+    }
+
     .btn-delete {
       background: transparent;
       border: none;
@@ -597,6 +660,55 @@
       color: var(--text-muted);
       font-size: 0.92rem;
     }
+
+    /* Modal Obrigatório de Identificação */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: var(--radius);
+      border-top: 4px solid var(--gamil-blue);
+      width: 100%;
+      max-width: 430px;
+      padding: 20px;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-card h3 {
+      font-size: 1.05rem;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .modal-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .modal-field {
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
   </style>
 </head>
 <body>
@@ -636,7 +748,7 @@
       </div>
     </header>
 
-    <!-- 4 Boxes de Resumo com Cores Semânticas -->
+    <!-- 4 Boxes de Resumo -->
     <section class="kpi-grid">
       <div class="kpi-card kpi-pendente" data-status="Pendente" onclick="toggleStatusFilter('Pendente')">
         <div class="kpi-label"><span class="dot dot-pendente"></span> <span data-i18n="kpiPendente">Pendentes</span></div>
@@ -698,7 +810,7 @@
 
     <!-- Filtros -->
     <section class="filter-bar">
-      <input type="text" id="searchInput" placeholder="Buscar por nome, descrição ou nota..." oninput="renderTickets()" />
+      <input type="text" id="searchInput" placeholder="Buscar por nome, responsável, descrição ou nota..." oninput="renderTickets()" />
       <select id="statusFilter" onchange="syncKpiHighlight(); renderTickets();">
         <option value="TODOS" data-i18n="optAllStatus">Todos os Status</option>
         <option value="Pendente" data-i18n="stPendente">Pendente</option>
@@ -728,6 +840,28 @@
     <section id="ticketsList" class="tickets-list">
       <div class="empty-state">A carregar registos...</div>
     </section>
+  </div>
+
+  <!-- Modal Obrigatório para Identificação ao Mudar Status ou Trocar Técnico -->
+  <div class="modal-backdrop" id="statusModal">
+    <div class="modal-card">
+      <h3 id="modalTitle">Identificação Obrigatória</h3>
+      <p class="modal-sub" id="modalSub">Informe quem está a assumir ou alterar este processo.</p>
+      <form id="modalForm">
+        <div class="modal-field">
+          <label for="modalResponsavel" id="lblModalNome">Seu nome (quem está a mexer) *</label>
+          <input type="text" id="modalResponsavel" placeholder="Ex: Luiz Henrique, Misha, Hamilton..." required />
+        </div>
+        <div class="modal-field">
+          <label for="modalMotivo" id="lblModalMotivo">Observação da movimentação (opcional)</label>
+          <input type="text" id="modalMotivo" placeholder="Ex: A verificar base de dados / Passei para o Misha..." />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-clear" onclick="closeStatusModal()" id="btnModalCancel">Cancelar</button>
+          <button type="submit" class="btn-primary" id="btnModalConfirm">Confirmar</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- Firebase SDK -->
@@ -762,8 +896,8 @@
 
     let allTickets = [];
     let currentLang = "pt";
+    let pendingChange = null; // Guarda dados temporários enquanto o modal está aberto
 
-    // Dicionário PT / ES
     const i18n = {
       pt: {
         headerTitle: "Sistema ABAS — Análise de Correções",
@@ -788,7 +922,7 @@
         autoTranslateHint: "Tradução automática PT ↔ ES ativada ao guardar",
         btnSubmit: "Registar Pendência",
         btnSaving: "A traduzir e guardar...",
-        phSearch: "Buscar por nome, descrição ou nota...",
+        phSearch: "Buscar por nome, responsável, descrição ou nota...",
         optAllStatus: "Todos os Status",
         optAllPrio: "Todas as Prioridades",
         stPendente: "Pendente",
@@ -800,10 +934,24 @@
         phObs: "Nota técnica / motivo da resolução...",
         btnSaveObs: "Guardar Nota",
         btnTranslateItem: "Traduzir",
+        btnHandoff: "Trocar / Assumir Técnico",
         btnDelete: "Excluir",
         emptyList: "Nenhum registo encontrado com os filtros atuais.",
         obsTransLabel: "Nota traduzida:",
-        confirmDelete: "Tem certeza que deseja excluir este registo?"
+        confirmDelete: "Tem certeza que deseja excluir este registo?",
+        currentOwnerLabel: "A tratar:",
+        historyTitle: "Histórico de Responsáveis e Estados",
+        openedBy: "abriu como Pendente",
+        changedTo: "alterou para",
+        handedOff: "assumiu / deu continuidade em",
+        modalTitleStatus: "Identificação Obrigatória para Mudar Status",
+        modalSubStatus: "Para registar quem está a resolver, informe o seu nome abaixo:",
+        modalTitleHandoff: "Transferir / Assumir Continuidade",
+        modalSubHandoff: "Quem vai dar continuidade agora? O histórico anterior será mantido.",
+        lblModalNome: "Nome do responsável *",
+        lblModalMotivo: "Nota rápida desta etapa (opcional)",
+        btnModalCancel: "Cancelar",
+        btnModalConfirm: "Confirmar Registo"
       },
       es: {
         headerTitle: "Sistema ABAS — Análisis de Correcciones",
@@ -828,7 +976,7 @@
         autoTranslateHint: "Traducción automática PT ↔ ES activada al guardar",
         btnSubmit: "Registrar Incidencia",
         btnSaving: "Traduciendo y guardando...",
-        phSearch: "Buscar por nombre, descripción o nota...",
+        phSearch: "Buscar por nombre, responsable, descripción o nota...",
         optAllStatus: "Todos los Estados",
         optAllPrio: "Todas las Prioridades",
         stPendente: "Pendiente",
@@ -840,12 +988,44 @@
         phObs: "Nota técnica / motivo de la resolución...",
         btnSaveObs: "Guardar Nota",
         btnTranslateItem: "Traducir",
+        btnHandoff: "Cambiar / Asumir Técnico",
         btnDelete: "Eliminar",
         emptyList: "No se encontraron registros con los filtros actuales.",
         obsTransLabel: "Nota traducida:",
-        confirmDelete: "¿Está seguro de que desea eliminar este registro?"
+        confirmDelete: "¿Está seguro de que desea eliminar este registro?",
+        currentOwnerLabel: "Responsable:",
+        historyTitle: "Historial de Responsables y Estados",
+        openedBy: "abrió como Pendiente",
+        changedTo: "cambió a",
+        handedOff: "asumió / continuó en",
+        modalTitleStatus: "Identificación Obligatoria para Cambiar Estado",
+        modalSubStatus: "Para registrar quién está resolviendo, indique su nombre:",
+        modalTitleHandoff: "Transferir / Asumir Continuidad",
+        modalSubHandoff: "¿Quién continuará ahora? El historial anterior se conservará.",
+        lblModalNome: "Nombre del responsable *",
+        lblModalMotivo: "Nota rápida de este paso (opcional)",
+        btnModalCancel: "Cancelar",
+        btnModalConfirm: "Confirmar Registro"
       }
     };
+
+    function getStatusTranslated(st, dict) {
+      if (st === "Pendente") return dict.stPendente;
+      if (st === "Em Andamento") return dict.stAndamento;
+      if (st === "Resolvido") return dict.stResolvido;
+      if (st === "Não Resolvido") return dict.stNaoResolvido;
+      return st;
+    }
+
+    function getFormattedNow() {
+      return new Date().toLocaleString("pt-PT", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
 
     async function translateText(text, sourceLang, targetLang) {
       if (!text || !text.trim()) return "";
@@ -876,6 +1056,10 @@
       document.getElementById("solicitante").placeholder = dict.phSolicitante;
       document.getElementById("descricao").placeholder = dict.phDescricao;
       document.getElementById("searchInput").placeholder = dict.phSearch;
+      document.getElementById("lblModalNome").textContent = dict.lblModalNome;
+      document.getElementById("lblModalMotivo").textContent = dict.lblModalMotivo;
+      document.getElementById("btnModalCancel").textContent = dict.btnModalCancel;
+      document.getElementById("btnModalConfirm").textContent = dict.btnModalConfirm;
 
       renderTickets();
     };
@@ -894,6 +1078,7 @@
       document.getElementById("connectionStatus").textContent = "Erro de ligação";
     });
 
+    // Criar novo chamado (entra como Pendente e já inicia o histórico)
     document.getElementById("ticketForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("submitBtn");
@@ -914,9 +1099,11 @@
 
         const descricaoPt = currentLang === "pt" ? descricao : (traduzido || descricao);
         const descricaoEs = currentLang === "es" ? descricao : (traduzido || "");
+        const agora = getFormattedNow();
 
         await addDoc(chamadosRef, {
           solicitante,
+          responsavelAtual: "",
           tema,
           prioridade,
           descricao: descricaoPt,
@@ -925,14 +1112,17 @@
           status: "Pendente",
           observacao: "",
           observacaoTraduzida: "",
+          historico: [
+            {
+              tipo: "abertura",
+              usuario: solicitante,
+              status: "Pendente",
+              data: agora,
+              motivo: ""
+            }
+          ],
           criadoEm: serverTimestamp(),
-          dataTexto: new Date().toLocaleString("pt-PT", {
-            day: "2-digit",
-            month: "2-digit",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit"
-          })
+          dataTexto: agora
         });
 
         document.getElementById("descricao").value = "";
@@ -984,12 +1174,18 @@
         const matchStatus = statusFilter === "TODOS" || t.status === statusFilter;
         const matchPrio = prioFilter === "TODOS" || prioVal === prioFilter;
         const matchTema = temaFilter === "TODOS" || t.tema === temaFilter;
+
+        const histText = (t.historico || []).map((h) => `${h.usuario} ${h.motivo || ""}`).join(" ").toLowerCase();
+
         const matchSearch =
           !search ||
           (t.solicitante && t.solicitante.toLowerCase().includes(search)) ||
+          (t.responsavelAtual && t.responsavelAtual.toLowerCase().includes(search)) ||
           (t.descricao && t.descricao.toLowerCase().includes(search)) ||
           (t.descricaoEs && t.descricaoEs.toLowerCase().includes(search)) ||
-          (t.observacao && t.observacao.toLowerCase().includes(search));
+          (t.observacao && t.observacao.toLowerCase().includes(search)) ||
+          histText.includes(search);
+
         return matchStatus && matchPrio && matchTema && matchSearch;
       });
 
@@ -1008,6 +1204,47 @@
           const secondaryText = currentLang === "es" && t.descricaoEs ? t.descricao : t.descricaoEs;
           const secondaryTag = currentLang === "es" ? "Original (PT):" : "Español (ES):";
 
+          // Monta histórico cronológico sem apagar quem começou
+          const historico = Array.isArray(t.historico) ? t.historico : [];
+          const historyHtml = historico.length > 0
+            ? `<div class="history-box">
+                <div class="history-title">
+                  <span>📋 ${dict.historyTitle}</span>
+                  <button type="button" class="btn-small btn-handoff" onclick="openHandoffModal('${t.id}')">
+                    🔄 ${dict.btnHandoff}
+                  </button>
+                </div>
+                <ul class="history-list">
+                  ${historico.map((h) => {
+                    let actionText = "";
+                    if (h.tipo === "abertura") {
+                      actionText = `${dict.openedBy}`;
+                    } else if (h.tipo === "troca") {
+                      actionText = `${dict.handedOff} <strong>${escapeHtml(getStatusTranslated(h.status, dict))}</strong>`;
+                    } else {
+                      actionText = `${dict.changedTo} <strong>${escapeHtml(getStatusTranslated(h.status, dict))}</strong>`;
+                    }
+                    return `
+                      <li class="history-item">
+                        <span class="history-time">${escapeHtml(h.data || "")}</span>
+                        <span>
+                          <span class="history-person">${escapeHtml(h.usuario)}</span> ${actionText}
+                          ${h.motivo ? `<span class="history-note"> — "${escapeHtml(h.motivo)}"</span>` : ""}
+                        </span>
+                      </li>
+                    `;
+                  }).join("")}
+                </ul>
+              </div>`
+            : `<div class="history-box">
+                <div class="history-title">
+                  <span>📋 ${dict.historyTitle}</span>
+                  <button type="button" class="btn-small btn-handoff" onclick="openHandoffModal('${t.id}')">
+                    🔄 ${dict.btnHandoff}
+                  </button>
+                </div>
+              </div>`;
+
           return `
             <article class="ticket-card prio-${safePrioClass}">
               <div class="ticket-header">
@@ -1017,8 +1254,16 @@
                   <span>${escapeHtml(t.dataTexto || "")}</span>
                   <span class="tag">${escapeHtml(t.tema || "Geral")}</span>
                   <span class="tag tag-prio-${safePrioClass}">${getPriorityLabel(prioVal, dict).toUpperCase()}</span>
+                  ${
+                    t.responsavelAtual
+                      ? `<span class="tag tag-owner">👤 ${dict.currentOwnerLabel} <strong>${escapeHtml(t.responsavelAtual)}</strong></span>`
+                      : ""
+                  }
                 </div>
-                <select class="status-select ${safeStatusClass}" onchange="updateTicketStatus('${t.id}', this.value)">
+                <select
+                  class="status-select ${safeStatusClass}"
+                  onchange="requestStatusChange('${t.id}', '${escapeHtml(t.status)}', this)"
+                >
                   <option value="Pendente" ${t.status === "Pendente" ? "selected" : ""}>${dict.stPendente}</option>
                   <option value="Em Andamento" ${t.status === "Em Andamento" ? "selected" : ""}>${dict.stAndamento}</option>
                   <option value="Resolvido" ${t.status === "Resolvido" ? "selected" : ""}>${dict.stResolvido}</option>
@@ -1040,6 +1285,8 @@
                       </button>
                     </div>`
               }
+
+              ${historyHtml}
 
               ${
                 t.observacaoTraduzida
@@ -1064,6 +1311,94 @@
         .join("");
     };
 
+    // Intercepta mudança de status e exige identificação no Modal
+    window.requestStatusChange = function (id, oldStatus, selectEl) {
+      const newStatus = selectEl.value;
+      if (newStatus === oldStatus) return;
+
+      const dict = i18n[currentLang];
+      pendingChange = {
+        mode: "status",
+        id,
+        oldStatus,
+        newStatus,
+        selectEl
+      };
+
+      document.getElementById("modalTitle").textContent = `${dict.modalTitleStatus} (${getStatusTranslated(newStatus, dict)})`;
+      document.getElementById("modalSub").textContent = dict.modalSubStatus;
+      document.getElementById("modalResponsavel").value = "";
+      document.getElementById("modalMotivo").value = "";
+      document.getElementById("statusModal").classList.add("open");
+      setTimeout(() => document.getElementById("modalResponsavel").focus(), 50);
+    };
+
+    // Abre modal para trocar de técnico mantendo o mesmo status (ex: Luiz Henrique -> Misha)
+    window.openHandoffModal = function (id) {
+      const ticket = allTickets.find((item) => item.id === id);
+      if (!ticket) return;
+
+      const dict = i18n[currentLang];
+      pendingChange = {
+        mode: "handoff",
+        id,
+        oldStatus: ticket.status,
+        newStatus: ticket.status === "Pendente" ? "Em Andamento" : ticket.status,
+        selectEl: null
+      };
+
+      document.getElementById("modalTitle").textContent = dict.modalTitleHandoff;
+      document.getElementById("modalSub").textContent = dict.modalSubHandoff;
+      document.getElementById("modalResponsavel").value = "";
+      document.getElementById("modalMotivo").value = "";
+      document.getElementById("statusModal").classList.add("open");
+      setTimeout(() => document.getElementById("modalResponsavel").focus(), 50);
+    };
+
+    window.closeStatusModal = function () {
+      if (pendingChange && pendingChange.selectEl) {
+        // Reverte visualmente o dropdown se o utilizador cancelar sem pôr o nome
+        pendingChange.selectEl.value = pendingChange.oldStatus;
+      }
+      pendingChange = null;
+      document.getElementById("statusModal").classList.remove("open");
+    };
+
+    // Confirma alteração no Firebase gravando o novo passo no histórico
+    document.getElementById("modalForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!pendingChange) return;
+
+      const responsavel = document.getElementById("modalResponsavel").value.trim();
+      const motivo = document.getElementById("modalMotivo").value.trim();
+      if (!responsavel) return;
+
+      const { mode, id, newStatus } = pendingChange;
+      const ticket = allTickets.find((item) => item.id === id);
+      const historicoAtual = ticket && Array.isArray(ticket.historico) ? [...ticket.historico] : [];
+
+      historicoAtual.push({
+        tipo: mode === "handoff" ? "troca" : "status",
+        usuario: responsavel,
+        status: newStatus,
+        data: getFormattedNow(),
+        motivo
+      });
+
+      pendingChange = null;
+      document.getElementById("statusModal").classList.remove("open");
+
+      try {
+        await updateDoc(doc(db, "chamados_abas", id), {
+          status: newStatus,
+          responsavelAtual: responsavel,
+          historico: historicoAtual
+        });
+      } catch (err) {
+        alert("Erro ao atualizar: " + err.message);
+      }
+    });
+
     window.translateExisting = async function (id, originalText) {
       const target = currentLang === "pt" ? "es" : "pt";
       const source = currentLang === "pt" ? "pt" : "es";
@@ -1084,14 +1419,6 @@
           observacao: val,
           observacaoTraduzida: translated
         });
-      }
-    };
-
-    window.updateTicketStatus = async function (id, newStatus) {
-      try {
-        await updateDoc(doc(db, "chamados_abas", id), { status: newStatus });
-      } catch (err) {
-        alert("Erro: " + err.message);
       }
     };
 
