@@ -9,7 +9,6 @@
       --bg: #f1f4f8;
       --surface: #ffffff;
       --border: #d8dee6;
-      --border-strong: #1b5299;
       --text: #374151;
       --text-dark: #1f2937;
       --text-muted: #6b7280;
@@ -17,6 +16,31 @@
       --gamil-blue-hover: #143e75;
       --gamil-blue-soft: #eef4fc;
       --radius: 8px;
+
+      /* Cores Semânticas - Status */
+      --st-pendente-bg: #fef3c7;
+      --st-pendente-border: #f59e0b;
+      --st-pendente-text: #b45309;
+
+      --st-andamento-bg: #dbeafe;
+      --st-andamento-border: #2563eb;
+      --st-andamento-text: #1d4ed8;
+
+      --st-resolvido-bg: #dcfce7;
+      --st-resolvido-border: #16a34a;
+      --st-resolvido-text: #15803d;
+
+      --st-naoresolvido-bg: #fee2e2;
+      --st-naoresolvido-border: #dc2626;
+      --st-naoresolvido-text: #b91c1c;
+
+      /* Cores Semânticas - Prioridade */
+      --prio-urgente: #dc2626;
+      --prio-urgente-bg: #fee2e2;
+      --prio-meio: #d97706;
+      --prio-meio-bg: #fef3c7;
+      --prio-normal: #16a34a;
+      --prio-normal-bg: #dcfce7;
     }
 
     * {
@@ -141,7 +165,7 @@
       border-radius: 20px;
     }
 
-    /* KPIs Topo */
+    /* KPIs Topo com Cores Semânticas */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -156,6 +180,7 @@
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-top-width: 4px;
       border-radius: var(--radius);
       padding: 14px 16px;
       cursor: pointer;
@@ -164,14 +189,19 @@
     }
 
     .kpi-card:hover {
-      border-color: var(--gamil-blue);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
     }
 
-    .kpi-card.active {
-      border: 2px solid var(--gamil-blue);
-      background: var(--gamil-blue-soft);
-    }
+    .kpi-pendente { border-top-color: var(--st-pendente-border); }
+    .kpi-andamento { border-top-color: var(--st-andamento-border); }
+    .kpi-resolvido { border-top-color: var(--st-resolvido-border); }
+    .kpi-naoresolvido { border-top-color: var(--st-naoresolvido-border); }
+
+    .kpi-pendente.active { background: var(--st-pendente-bg); border-color: var(--st-pendente-border); }
+    .kpi-andamento.active { background: var(--st-andamento-bg); border-color: var(--st-andamento-border); }
+    .kpi-resolvido.active { background: var(--st-resolvido-bg); border-color: var(--st-resolvido-border); }
+    .kpi-naoresolvido.active { background: var(--st-naoresolvido-bg); border-color: var(--st-naoresolvido-border); }
 
     .kpi-label {
       font-size: 0.76rem;
@@ -185,26 +215,22 @@
     }
 
     .dot {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       display: inline-block;
     }
 
-    .dot-pendente { background: var(--gamil-blue); }
-    .dot-andamento { background: #64748b; }
-    .dot-resolvido { background: #cbd5e1; border: 1px solid #64748b; }
-    .dot-nao-resolvido { background: #ffffff; border: 2px solid var(--gamil-blue); }
+    .dot-pendente { background: #f59e0b; }
+    .dot-andamento { background: #2563eb; }
+    .dot-resolvido { background: #16a34a; }
+    .dot-nao-resolvido { background: #dc2626; }
 
     .kpi-value {
-      font-size: 1.85rem;
+      font-size: 1.9rem;
       font-weight: 700;
       margin-top: 4px;
       color: var(--text-dark);
-    }
-
-    .kpi-card.active .kpi-value {
-      color: var(--gamil-blue);
     }
 
     /* Formulário */
@@ -237,7 +263,7 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: 1fr 1fr 160px;
+      grid-template-columns: 1fr 1fr 185px;
       gap: 12px;
       margin-bottom: 12px;
     }
@@ -331,7 +357,7 @@
 
     .filter-bar select {
       width: auto;
-      min-width: 170px;
+      min-width: 165px;
     }
 
     .btn-clear {
@@ -361,18 +387,20 @@
     .ticket-card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-left-width: 5px;
       border-radius: var(--radius);
       padding: 16px 18px;
-      transition: border-color 0.15s;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     .ticket-card:hover {
-      border-color: #b6c2d1;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
     }
 
-    .ticket-card.urgente {
-      border-left: 4px solid var(--gamil-blue);
-    }
+    /* Borda lateral da Prioridade */
+    .ticket-card.prio-Urgente { border-left-color: var(--prio-urgente); }
+    .ticket-card.prio-Meio\ Urgente { border-left-color: var(--prio-meio); }
+    .ticket-card.prio-Normal { border-left-color: var(--prio-normal); }
 
     .ticket-header {
       display: flex;
@@ -406,10 +434,23 @@
       font-weight: 600;
     }
 
-    .tag-urgente {
-      background: var(--gamil-blue);
-      color: #ffffff;
-      border-color: var(--gamil-blue);
+    /* Tags Coloridas de Prioridade */
+    .tag-prio-Urgente {
+      background: var(--prio-urgente-bg);
+      color: var(--prio-urgente);
+      border-color: #fca5a5;
+    }
+
+    .tag-prio-Meio\ Urgente {
+      background: var(--prio-meio-bg);
+      color: var(--prio-meio);
+      border-color: #fcd34d;
+    }
+
+    .tag-prio-Normal {
+      background: var(--prio-normal-bg);
+      color: var(--prio-normal);
+      border-color: #86efac;
     }
 
     .ticket-desc {
@@ -509,40 +550,42 @@
     }
 
     .btn-delete:hover {
-      color: var(--gamil-blue);
+      color: #dc2626;
       text-decoration: underline;
     }
 
+    /* Seletor de Status Colorido */
     .status-select {
       width: auto;
       font-size: 0.84rem;
-      font-weight: 600;
+      font-weight: 700;
       padding: 6px 12px;
       border-radius: 6px;
+      cursor: pointer;
     }
 
     .status-Pendente {
-      background-color: var(--gamil-blue-soft);
-      border-color: var(--gamil-blue);
-      color: var(--gamil-blue);
+      background-color: var(--st-pendente-bg);
+      border-color: var(--st-pendente-border);
+      color: var(--st-pendente-text);
     }
 
     .status-Em\ Andamento {
-      background-color: #f1f5f9;
-      border-color: #94a3b8;
-      color: #334155;
+      background-color: var(--st-andamento-bg);
+      border-color: var(--st-andamento-border);
+      color: var(--st-andamento-text);
     }
 
     .status-Resolvido {
-      background-color: #e2e8f0;
-      border-color: #cbd5e1;
-      color: #475569;
+      background-color: var(--st-resolvido-bg);
+      border-color: var(--st-resolvido-border);
+      color: var(--st-resolvido-text);
     }
 
     .status-Não\ Resolvido {
-      background-color: var(--gamil-blue);
-      border-color: var(--gamil-blue);
-      color: #ffffff;
+      background-color: var(--st-naoresolvido-bg);
+      border-color: var(--st-naoresolvido-border);
+      color: var(--st-naoresolvido-text);
     }
 
     .empty-state {
@@ -585,7 +628,7 @@
       </div>
 
       <div class="header-controls">
-        <div class="lang-switch" title="Idioma / Idioma">
+        <div class="lang-switch" title="Idioma">
           <button type="button" class="lang-btn active" id="btnLangPt" onclick="setLanguage('pt')">PT</button>
           <button type="button" class="lang-btn" id="btnLangEs" onclick="setLanguage('es')">ES</button>
         </div>
@@ -593,21 +636,21 @@
       </div>
     </header>
 
-    <!-- 4 Boxes de Resumo -->
+    <!-- 4 Boxes de Resumo com Cores Semânticas -->
     <section class="kpi-grid">
-      <div class="kpi-card" data-status="Pendente" onclick="toggleStatusFilter('Pendente')">
+      <div class="kpi-card kpi-pendente" data-status="Pendente" onclick="toggleStatusFilter('Pendente')">
         <div class="kpi-label"><span class="dot dot-pendente"></span> <span data-i18n="kpiPendente">Pendentes</span></div>
         <div class="kpi-value" id="countPendente">0</div>
       </div>
-      <div class="kpi-card" data-status="Em Andamento" onclick="toggleStatusFilter('Em Andamento')">
+      <div class="kpi-card kpi-andamento" data-status="Em Andamento" onclick="toggleStatusFilter('Em Andamento')">
         <div class="kpi-label"><span class="dot dot-andamento"></span> <span data-i18n="kpiAndamento">Em Andamento</span></div>
         <div class="kpi-value" id="countAndamento">0</div>
       </div>
-      <div class="kpi-card" data-status="Resolvido" onclick="toggleStatusFilter('Resolvido')">
+      <div class="kpi-card kpi-resolvido" data-status="Resolvido" onclick="toggleStatusFilter('Resolvido')">
         <div class="kpi-label"><span class="dot dot-resolvido"></span> <span data-i18n="kpiResolvido">Resolvidos</span></div>
         <div class="kpi-value" id="countResolvido">0</div>
       </div>
-      <div class="kpi-card" data-status="Não Resolvido" onclick="toggleStatusFilter('Não Resolvido')">
+      <div class="kpi-card kpi-naoresolvido" data-status="Não Resolvido" onclick="toggleStatusFilter('Não Resolvido')">
         <div class="kpi-label"><span class="dot dot-nao-resolvido"></span> <span data-i18n="kpiNaoResolvido">Não Resolvidos</span></div>
         <div class="kpi-value" id="countNaoResolvido">0</div>
       </div>
@@ -636,8 +679,9 @@
           <div>
             <label for="prioridade" data-i18n="lblPrioridade">Prioridade</label>
             <select id="prioridade">
-              <option value="Normal" data-i18n="optNormal">Normal</option>
-              <option value="Urgente" data-i18n="optUrgente">Urgente</option>
+              <option value="Normal" data-i18n="optNormal">🟢 Normal</option>
+              <option value="Meio Urgente" data-i18n="optMeioUrgente">🟡 Meio Urgente</option>
+              <option value="Urgente" data-i18n="optUrgente">🔴 Urgente</option>
             </select>
           </div>
         </div>
@@ -661,6 +705,12 @@
         <option value="Em Andamento" data-i18n="stAndamento">Em Andamento</option>
         <option value="Resolvido" data-i18n="stResolvido">Resolvido</option>
         <option value="Não Resolvido" data-i18n="stNaoResolvido">Não Resolvido</option>
+      </select>
+      <select id="prioFilter" onchange="renderTickets()">
+        <option value="TODOS" data-i18n="optAllPrio">Todas as Prioridades</option>
+        <option value="Urgente" data-i18n="optUrgente">🔴 Urgente</option>
+        <option value="Meio Urgente" data-i18n="optMeioUrgente">🟡 Meio Urgente</option>
+        <option value="Normal" data-i18n="optNormal">🟢 Normal</option>
       </select>
       <select id="temaFilter" onchange="renderTickets()">
         <option value="TODOS" data-i18n="optAllTemas">Todos os Temas</option>
@@ -713,7 +763,7 @@
     let allTickets = [];
     let currentLang = "pt";
 
-    // Dicionário de interface PT / ES
+    // Dicionário PT / ES
     const i18n = {
       pt: {
         headerTitle: "Sistema ABAS — Análise de Correções",
@@ -727,8 +777,12 @@
         phSolicitante: "Ex: Hamilton, Eduardo, Zé Pedro...",
         lblTema: "Área / Tema",
         lblPrioridade: "Prioridade",
-        optNormal: "Normal",
-        optUrgente: "Urgente",
+        optNormal: "🟢 Normal",
+        optMeioUrgente: "🟡 Meio Urgente",
+        optUrgente: "🔴 Urgente",
+        tagNormal: "Normal",
+        tagMeioUrgente: "Meio Urgente",
+        tagUrgente: "Urgente",
         lblDescricao: "O que está a acontecer? *",
         phDescricao: "Descreva o erro, ecrã, número de lote ou ajuste necessário no ABAS...",
         autoTranslateHint: "Tradução automática PT ↔ ES ativada ao guardar",
@@ -736,6 +790,7 @@
         btnSaving: "A traduzir e guardar...",
         phSearch: "Buscar por nome, descrição ou nota...",
         optAllStatus: "Todos os Status",
+        optAllPrio: "Todas as Prioridades",
         stPendente: "Pendente",
         stAndamento: "Em Andamento",
         stResolvido: "Resolvido",
@@ -747,7 +802,6 @@
         btnTranslateItem: "Traduzir",
         btnDelete: "Excluir",
         emptyList: "Nenhum registo encontrado com os filtros atuais.",
-        transLabel: "Tradução (ES):",
         obsTransLabel: "Nota traduzida:",
         confirmDelete: "Tem certeza que deseja excluir este registo?"
       },
@@ -763,8 +817,12 @@
         phSolicitante: "Ej: Hamilton, Eduardo, Zé Pedro...",
         lblTema: "Área / Tema",
         lblPrioridade: "Prioridad",
-        optNormal: "Normal",
-        optUrgente: "Urgente",
+        optNormal: "🟢 Normal",
+        optMeioUrgente: "🟡 Media Urgencia",
+        optUrgente: "🔴 Urgente",
+        tagNormal: "Normal",
+        tagMeioUrgente: "Media Urgencia",
+        tagUrgente: "Urgente",
         lblDescricao: "¿Qué está ocurriendo? *",
         phDescricao: "Describa el error, pantalla, número de lote o ajuste necesario en ABAS...",
         autoTranslateHint: "Traducción automática PT ↔ ES activada al guardar",
@@ -772,6 +830,7 @@
         btnSaving: "Traduciendo y guardando...",
         phSearch: "Buscar por nombre, descripción o nota...",
         optAllStatus: "Todos los Estados",
+        optAllPrio: "Todas las Prioridades",
         stPendente: "Pendiente",
         stAndamento: "En Curso",
         stResolvido: "Resuelto",
@@ -783,13 +842,11 @@
         btnTranslateItem: "Traducir",
         btnDelete: "Eliminar",
         emptyList: "No se encontraron registros con los filtros actuales.",
-        transLabel: "Traducción (ES):",
         obsTransLabel: "Nota traducida:",
         confirmDelete: "¿Está seguro de que desea eliminar este registro?"
       }
     };
 
-    // Função gratuita de tradução (MyMemory API)
     async function translateText(text, sourceLang, targetLang) {
       if (!text || !text.trim()) return "";
       try {
@@ -805,7 +862,6 @@
       return "";
     }
 
-    // Troca idioma da interface
     window.setLanguage = function (lang) {
       currentLang = lang;
       document.getElementById("btnLangPt").classList.toggle("active", lang === "pt");
@@ -824,7 +880,6 @@
       renderTickets();
     };
 
-    // Escuta em tempo real
     const q = query(chamadosRef, orderBy("criadoEm", "desc"));
     onSnapshot(q, (snapshot) => {
       document.getElementById("connectionStatus").textContent = "● Online";
@@ -839,7 +894,6 @@
       document.getElementById("connectionStatus").textContent = "Erro de ligação";
     });
 
-    // Criar novo chamado com tradução automática
     document.getElementById("ticketForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("submitBtn");
@@ -855,7 +909,6 @@
       btn.textContent = dict.btnSaving;
 
       try {
-        // Traduz automaticamente para o outro idioma
         const targetLang = currentLang === "pt" ? "es" : "pt";
         const traduzido = await translateText(descricao, currentLang, targetLang);
 
@@ -892,7 +945,6 @@
       }
     });
 
-    // Atualiza contadores
     function updateKpis() {
       const counts = {
         "Pendente": 0,
@@ -913,16 +965,24 @@
       document.getElementById("countNaoResolvido").textContent = counts["Não Resolvido"];
     }
 
-    // Renderiza lista
+    function getPriorityLabel(prio, dict) {
+      if (prio === "Urgente") return dict.tagUrgente;
+      if (prio === "Meio Urgente") return dict.tagMeioUrgente;
+      return dict.tagNormal;
+    }
+
     window.renderTickets = function () {
       const container = document.getElementById("ticketsList");
       const dict = i18n[currentLang];
       const search = document.getElementById("searchInput").value.toLowerCase().trim();
       const statusFilter = document.getElementById("statusFilter").value;
+      const prioFilter = document.getElementById("prioFilter").value;
       const temaFilter = document.getElementById("temaFilter").value;
 
       const filtered = allTickets.filter((t) => {
+        const prioVal = t.prioridade || "Normal";
         const matchStatus = statusFilter === "TODOS" || t.status === statusFilter;
+        const matchPrio = prioFilter === "TODOS" || prioVal === prioFilter;
         const matchTema = temaFilter === "TODOS" || t.tema === temaFilter;
         const matchSearch =
           !search ||
@@ -930,7 +990,7 @@
           (t.descricao && t.descricao.toLowerCase().includes(search)) ||
           (t.descricaoEs && t.descricaoEs.toLowerCase().includes(search)) ||
           (t.observacao && t.observacao.toLowerCase().includes(search));
-        return matchStatus && matchTema && matchSearch;
+        return matchStatus && matchPrio && matchTema && matchSearch;
       });
 
       if (filtered.length === 0) {
@@ -940,23 +1000,23 @@
 
       container.innerHTML = filtered
         .map((t) => {
-          const isUrgente = t.prioridade === "Urgente";
+          const prioVal = t.prioridade || "Normal";
+          const safePrioClass = prioVal.replace(/\s+/g, "\\ ");
           const safeStatusClass = "status-" + t.status.replace(/\s+/g, "\\ ");
 
-          // Se estiver em ES e existir tradução em espanhol, mostra ES como principal e PT abaixo (e vice-versa)
           const mainText = currentLang === "es" && t.descricaoEs ? t.descricaoEs : t.descricao;
           const secondaryText = currentLang === "es" && t.descricaoEs ? t.descricao : t.descricaoEs;
           const secondaryTag = currentLang === "es" ? "Original (PT):" : "Español (ES):";
 
           return `
-            <article class="ticket-card ${isUrgente ? "urgente" : ""}">
+            <article class="ticket-card prio-${safePrioClass}">
               <div class="ticket-header">
                 <div class="ticket-meta">
                   <strong>${escapeHtml(t.solicitante)}</strong>
                   <span>•</span>
                   <span>${escapeHtml(t.dataTexto || "")}</span>
                   <span class="tag">${escapeHtml(t.tema || "Geral")}</span>
-                  ${isUrgente ? `<span class="tag tag-urgente">${dict.optUrgente.toUpperCase()}</span>` : ""}
+                  <span class="tag tag-prio-${safePrioClass}">${getPriorityLabel(prioVal, dict).toUpperCase()}</span>
                 </div>
                 <select class="status-select ${safeStatusClass}" onchange="updateTicketStatus('${t.id}', this.value)">
                   <option value="Pendente" ${t.status === "Pendente" ? "selected" : ""}>${dict.stPendente}</option>
@@ -1004,7 +1064,6 @@
         .join("");
     };
 
-    // Traduz chamado antigo sob demanda
     window.translateExisting = async function (id, originalText) {
       const target = currentLang === "pt" ? "es" : "pt";
       const source = currentLang === "pt" ? "pt" : "es";
@@ -1014,11 +1073,9 @@
       }
     };
 
-    // Traduz a nota técnica (ex: técnico espanhol escreve em ES -> traduz para PT)
     window.translateObs = async function (id) {
       const val = document.getElementById(`obs-${id}`).value.trim();
       if (!val) return;
-      // Se interface estiver em PT, assume que a nota veio em ES e traduz para PT (e vice-versa)
       const source = currentLang === "pt" ? "es" : "pt";
       const target = currentLang === "pt" ? "pt" : "es";
       const translated = await translateText(val, source, target);
@@ -1030,7 +1087,6 @@
       }
     };
 
-    // Alterar Status
     window.updateTicketStatus = async function (id, newStatus) {
       try {
         await updateDoc(doc(db, "chamados_abas", id), { status: newStatus });
@@ -1039,7 +1095,6 @@
       }
     };
 
-    // Guardar Nota Técnica
     window.saveObs = async function (id) {
       const val = document.getElementById(`obs-${id}`).value.trim();
       try {
@@ -1049,7 +1104,6 @@
       }
     };
 
-    // Excluir
     window.deleteTicket = async function (id) {
       if (!confirm(i18n[currentLang].confirmDelete)) return;
       try {
@@ -1076,6 +1130,7 @@
     window.resetFilters = function () {
       document.getElementById("searchInput").value = "";
       document.getElementById("statusFilter").value = "TODOS";
+      document.getElementById("prioFilter").value = "TODOS";
       document.getElementById("temaFilter").value = "TODOS";
       syncKpiHighlight();
       renderTickets();
